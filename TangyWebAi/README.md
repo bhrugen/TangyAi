@@ -1,6 +1,38 @@
 # TangyWebAi
 
-This template should help get you started developing with Vue 3 in Vite.
+Casa Limone is a responsive restaurant menu and menu-management workspace built with Vue, Vite, Tailwind CSS, and Firebase Firestore.
+
+## Features
+
+- Firestore-backed products and categories
+- Case-insensitive menu search across names and descriptions
+- Dynamic category filtering with an All option
+- Available-product menu and accessible product details dialog
+- Open admin workspace for product and category CRUD
+- Environment-based Firebase configuration
+- Responsive restaurant-focused styling
+
+## Setup
+
+```sh
+npm install
+copy .env.example .env.local
+```
+
+Fill in the Firebase values in `.env.local`. The app expects `products` and `categories` Firestore collections. Product documents should include `name`, `description`, `price`, `categoryId`, `imageUrl`, `isAvailable`, `dietaryTags`, `allergens`, `displayOrder`, `createdAt`, and `updatedAt`. Category documents should include `name`, `description`, `displayOrder`, `isActive`, `createdAt`, and `updatedAt`.
+
+Product images currently use validated external URLs. Firebase Storage uploads are intentionally not enabled yet.
+
+The included `firestore.rules` deny writes until Firebase Authentication and an `admin` custom claim are configured. The admin UI is ready for that future guard; do not deploy it as a publicly writable production application.
+
+## Commands
+
+```sh
+npm run dev
+npm run type-check
+npm run test
+npm run build
+```
 
 ## Recommended IDE Setup
 
