@@ -34,7 +34,7 @@ onMounted(async () => { await loadData(); resetProduct() })
 </script>
 
 <template>
-  <main class="admin-shell"><header class="admin-header"><a class="back-link" href="/"><ArrowLeft :size="16" /> Back to menu</a><p class="eyebrow">Casa Limone / Admin</p><h1>Menu studio</h1><p>Keep the menu current while the kitchen keeps moving.</p></header>
+  <main class="admin-shell"><header class="admin-header"><div class="admin-nav"><a class="back-link" href="/"><ArrowLeft :size="16" /> Back to menu</a><a class="contact-link" href="/contact">Contact us</a></div><p class="eyebrow">Casa Limone / Admin</p><h1>Menu studio</h1><p>Keep the menu current while the kitchen keeps moving.</p></header>
     <div v-if="message" class="notice success"><Check :size="18" /> {{ message }}</div><div v-if="error" class="notice failure"><AlertCircle :size="18" /> {{ error }}</div>
     <div v-if="loading" class="state-panel"><span class="spinner" aria-hidden="true"></span><p>Loading menu data...</p></div>
     <template v-else><section class="admin-grid">

@@ -50,7 +50,7 @@ watch(selectedProduct, async (product) => {
     <section class="menu-hero">
       <nav class="topbar" aria-label="Primary navigation">
         <a class="brand" href="/" aria-label="Casa Limone home"><UtensilsCrossed :size="20" /> Casa Limone</a>
-        <a class="admin-link" href="/admin">Manage menu <ArrowRight :size="16" /></a>
+        <div class="nav-links"><a class="contact-link" href="/contact">Contact us</a><a class="admin-link" href="/admin">Manage menu <ArrowRight :size="16" /></a></div>
       </nav>
       <div class="hero-copy">
         <p class="eyebrow">Seasonal Italian kitchen</p>
