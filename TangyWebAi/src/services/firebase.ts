@@ -28,5 +28,13 @@ export function getSafeErrorMessage(error: unknown, fallback: string) {
     return 'Firebase is not configured. Add the required values to your environment file and restart the dev server.'
   }
 
+  const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : ''
+  if (code.includes('permission-denied')) {
+    return 'Firebase denied this request. Publish the Firestore rules from this project, then refresh the page.'
+  }
+  if (code.includes('failed-precondition')) {
+    return 'Firestore needs an index for this query. Open the index link in the browser console error to create it.'
+  }
+
   return fallback
 }

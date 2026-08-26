@@ -16,13 +16,17 @@ import type { Category, CategoryInput, Product, ProductInput } from '../types/me
 const toNumber = (value: unknown, fallback = 0) => (typeof value === 'number' ? value : fallback)
 const toStringArray = (value: unknown) => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [])
 
-export async function listCategories() {
-  const snapshot = await getDocs(query(collection(getFirebaseDb(), 'categories'), orderBy('displayOrder')))
-  return snapshot.docs.map((item) => ({ id: item.id, ...item.data() })) as Category[]
+export async function listCategories(publicOnly = true) {
+  const constraints = publicOnly ? [where('isActive', '==', true)] : []
+  const snapshot = await getDocs(query(collection(getFirebaseDb(), 'categories'), ...constraints))
+  return snapshot.docs
+    .map((item) => ({ id: item.id, ...item.data() }) as Category)
+    .sort((first, second) => first.displayOrder - second.displayOrder)
 }
 
-export async function listProducts() {
-  const snapshot = await getDocs(query(collection(getFirebaseDb(), 'products'), orderBy('displayOrder')))
+export async function listProducts(publicOnly = true) {
+  const constraints = publicOnly ? [where('isAvailable', '==', true)] : []
+  const snapshot = await getDocs(query(collection(getFirebaseDb(), 'products'), ...constraints))
   return snapshot.docs.map((item) => {
     const data = item.data()
     return {
@@ -33,7 +37,7 @@ export async function listProducts() {
       dietaryTags: toStringArray(data.dietaryTags),
       allergens: toStringArray(data.allergens),
     }
-  }) as Product[]
+  }).sort((first, second) => first.displayOrder - second.displayOrder) as Product[]
 }
 
 export async function createProduct(input: ProductInput) {

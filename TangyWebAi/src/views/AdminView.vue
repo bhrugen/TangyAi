@@ -20,7 +20,7 @@ const categoryErrors = computed(() => !categoryForm.name.trim())
 
 async function loadData() {
   loading.value = true; error.value = ''
-  try { [products.value, categories.value] = await Promise.all([listProducts(), listCategories()]) } catch (loadError) { error.value = getSafeErrorMessage(loadError, 'Could not load admin data.') } finally { loading.value = false }
+  try { [products.value, categories.value] = await Promise.all([listProducts(false), listCategories(false)]) } catch (loadError) { error.value = getSafeErrorMessage(loadError, 'Could not load admin data.') } finally { loading.value = false }
 }
 function resetProduct() { editingProduct.value = null; Object.assign(productForm, { name: '', description: '', price: 0, categoryId: categories.value[0]?.id ?? '', imageUrl: '', isAvailable: true, dietaryTags: [], allergens: [], displayOrder: 0 }) }
 function editProduct(product: Product) { editingProduct.value = product.id; Object.assign(productForm, { ...product }) }
