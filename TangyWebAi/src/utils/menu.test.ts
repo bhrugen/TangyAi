@@ -15,6 +15,20 @@ describe('menu filtering', () => {
     expect(getVisibleProducts(products, '', 'dessert')).toHaveLength(1)
     expect(getVisibleProducts(products, '', 'all')).toHaveLength(2)
   })
+
+  it('trims search input and returns an empty list when nothing matches', () => {
+    expect(getVisibleProducts([product({})], '  pasta  ', 'all')).toHaveLength(1)
+    expect(getVisibleProducts([product({})], 'pizza', 'all')).toEqual([])
+  })
+
+  it('does not mutate the category input while sorting', () => {
+    const categories = [category({ id: 'late', displayOrder: 2 }), category({ id: 'early', displayOrder: 1 })]
+    const originalOrder = categories.map((item) => item.id)
+
+    expect(getActiveCategories(categories).map((item) => item.id)).toEqual(['early', 'late'])
+    expect(categories.map((item) => item.id)).toEqual(originalOrder)
+  })
+
   it('returns active categories in display order', () => {
     expect(getActiveCategories([category({ id: 'late', displayOrder: 2 }), category({ id: 'hidden', isActive: false }), category({ id: 'early', displayOrder: 1 })]).map((item) => item.id)).toEqual(['early', 'late'])
   })
