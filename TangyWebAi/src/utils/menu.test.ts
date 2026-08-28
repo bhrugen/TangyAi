@@ -20,6 +20,11 @@ describe('menu filtering', () => {
     expect(getVisibleProducts([product({})], '  pasta  ', 'all')).toHaveLength(1)
     expect(getVisibleProducts([product({})], 'pizza', 'all')).toEqual([])
   })
+  it('keeps a product badge visible with the product', () => {
+    const visibleProducts = getVisibleProducts([product({ badge: 'Chef special' })], '', 'all')
+    expect(visibleProducts).toHaveLength(1)
+    expect(visibleProducts[0]?.badge).toBe('Chef special')
+  })
 
   it('does not mutate the category input while sorting', () => {
     const categories = [category({ id: 'late', displayOrder: 2 }), category({ id: 'early', displayOrder: 1 })]

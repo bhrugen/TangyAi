@@ -75,7 +75,7 @@ watch(selectedProduct, async (product) => {
       <div v-else-if="filteredProducts.length === 0" class="state-panel"><p class="eyebrow">Nothing here yet</p><h3>Try another search or category.</h3></div>
       <div v-else class="product-grid">
         <button v-for="product in filteredProducts" :key="product.id" class="product-card" type="button" @click="selectedProduct = product">
-          <div class="product-image" :class="{ placeholder: !product.imageUrl }"><img v-if="product.imageUrl" :src="product.imageUrl" :alt="product.name" loading="lazy" /><UtensilsCrossed v-else :size="34" /></div>
+          <div class="product-image" :class="{ placeholder: !product.imageUrl }"><img v-if="product.imageUrl" :src="product.imageUrl" :alt="product.name" loading="lazy" /><UtensilsCrossed v-else :size="34" /><span v-if="product.badge" class="product-badge">{{ product.badge }}</span></div>
           <div class="product-meta"><span class="category-label">{{ categoryName(product.categoryId) }}</span><span class="price">${{ product.price.toFixed(2) }}</span></div>
           <h3>{{ product.name }}</h3><p>{{ product.description }}</p>
           <span class="view-item">View dish <ArrowRight :size="15" /></span>
@@ -86,7 +86,7 @@ watch(selectedProduct, async (product) => {
     <div v-if="selectedProduct" class="dialog-backdrop" role="presentation" @click.self="selectedProduct = null">
       <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title" @keydown.esc="selectedProduct = null">
         <button ref="dialogClose" class="icon-button dialog-close" type="button" aria-label="Close dish details" @click="selectedProduct = null"><X :size="20" /></button>
-        <div class="detail-image" :class="{ placeholder: !selectedProduct.imageUrl }"><img v-if="selectedProduct.imageUrl" :src="selectedProduct.imageUrl" :alt="selectedProduct.name" /><UtensilsCrossed v-else :size="46" /></div>
+        <div class="detail-image" :class="{ placeholder: !selectedProduct.imageUrl }"><img v-if="selectedProduct.imageUrl" :src="selectedProduct.imageUrl" :alt="selectedProduct.name" /><UtensilsCrossed v-else :size="46" /><span v-if="selectedProduct.badge" class="product-badge">{{ selectedProduct.badge }}</span></div>
         <p class="eyebrow">{{ categoryName(selectedProduct.categoryId) }}</p><h2 id="detail-title">{{ selectedProduct.name }}</h2><p>{{ selectedProduct.description }}</p>
         <div class="detail-row"><strong>${{ selectedProduct.price.toFixed(2) }}</strong><span v-if="selectedProduct.dietaryTags.length">{{ selectedProduct.dietaryTags.join(' · ') }}</span></div>
         <p v-if="selectedProduct.allergens.length" class="allergens">Contains: {{ selectedProduct.allergens.join(', ') }}</p>

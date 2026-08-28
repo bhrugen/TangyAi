@@ -17,6 +17,7 @@ export interface Product {
   price: number
   categoryId: string
   imageUrl?: string
+  badge?: string
   isAvailable: boolean
   dietaryTags: string[]
   allergens: string[]

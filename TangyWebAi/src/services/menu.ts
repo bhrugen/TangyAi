@@ -32,6 +32,7 @@ export async function listProducts(publicOnly = true) {
     return {
       id: item.id,
       ...data,
+      badge: typeof data.badge === 'string' ? data.badge : undefined,
       price: toNumber(data.price),
       displayOrder: toNumber(data.displayOrder),
       dietaryTags: toStringArray(data.dietaryTags),
@@ -45,6 +46,7 @@ export async function createProduct(input: ProductInput) {
     ...input,
     name: input.name.trim(),
     description: input.description.trim(),
+    badge: input.badge?.trim() ?? '',
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   })
@@ -55,6 +57,7 @@ export async function updateProduct(id: string, input: ProductInput) {
     ...input,
     name: input.name.trim(),
     description: input.description.trim(),
+    badge: input.badge?.trim() ?? '',
     updatedAt: serverTimestamp(),
   })
 }
