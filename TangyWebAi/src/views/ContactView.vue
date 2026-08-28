@@ -40,7 +40,6 @@ function submitForm() {
           <label>Message<textarea v-model="form.message" required rows="5" placeholder="Tell us what’s on your mind..."></textarea></label>
           <button class="button button-dark" type="submit"><Send :size="16" /> Send message</button>
         </template>
-      </form>
-    </section>
+   
   </main>
 </template>
